@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DIANDARA WEAR — Modern Boutique</title>
+  <meta name="description" content="DIANDARA WEAR butik fashion wanita. Baju, celana, tas, dan aksesoris. Simple, modern, nyaman." />
+
+  <style>
+    :root{
+      --bg:#fbf7f0;
+      --card:#ffffff;
+      --text:#3a3834;
+      --muted:#7b746b;
+      --accent:#c7b299;     /* soft brown */
+      --accent2:#e7ddd1;    /* cream */
+      --line:#e9e1d7;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(900px 500px at 15% 0%, rgba(199,178,153,.20), transparent 55%),
+                  radial-gradient(900px 500px at 85% 10%, rgba(231,221,209,.55), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{max-width:1100px;margin:auto;padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:20;
+      background:rgba(251,247,240,.85);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0; gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.8px;
+    }
+    .mark{
+      width:38px;height:38px;border-radius:14px;
+      background: linear-gradient(135deg, var(--accent2), rgba(199,178,153,.65));
+      border:1px solid rgba(0,0,0,.05);
+      display:grid; place-items:center;
+      box-shadow: var(--shadow);
+      font-weight:900;
+    }
+    .menu{
+      display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+    }
+    .menu a{
+      font-size:14px; color:var(--muted); font-weight:650;
+      padding:8px 10px; border-radius:999px;
+    }
+    .menu a:hover{background:rgba(0,0,0,.04); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border-radius:999px;
+      background:var(--accent); color:#fff; font-weight:750;
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 8px 18px rgba(199,178,153,.35);
+    }
+    .btn.ghost{
+      background:transparent; color:var(--text);
+      border:1px solid var(--line); box-shadow:none;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .hero{padding:72px 0 34px}
+    .hero-grid{
+      display:grid; gap:18px;
+      grid-template-columns: 1.1fr .9fr;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+    .card{
+      background:rgba(255,255,255,.82);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card{padding:28px; position:relative; overflow:hidden}
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:7px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.03);
+      color:var(--muted);
+      font-weight:750; font-size:12px;
+    }
+    h1{margin:12px 0 10px; font-size:44px; line-height:1.12}
+    @media (max-width:520px){h1{font-size:34px}}
+    .lead{color:var(--muted); max-width:62ch; margin:0}
+    .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .mini{padding:18px; display:flex; flex-direction:column; gap:12px}
+    .mini h3{margin:0; font-size:16px}
+    .mini p{margin:0; color:var(--muted); font-size:14px}
+    .pill{
+      padding:10px 12px; border-radius:14px;
+      border:1px dashed rgba(58,56,52,.18);
+      background:rgba(0,0,0,.02);
+      color:var(--muted);
+      font-weight:650; font-size:13px;
+    }
+    section{padding:34px 0}
+    .section-title{display:flex; justify-content:space-between; gap:12px; align-items:baseline; margin-bottom:12px}
+    h2{margin:0; font-size:22px}
+    .sub{margin:0; color:var(--muted); font-size:14px}
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .col-4{grid-column: span 4}
+    .col-6{grid-column: span 6}
+    .col-8{grid-column: span 8}
+    .col-12{grid-column: span 12}
+    @media (max-width: 900px){
+      .col-4,.col-6,.col-8{grid-column: span 12}
+    }
+    .box{padding:18px}
+    .box h3{margin:0 0 8px; font-size:16px}
+    .box ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    .box li{margin:6px 0}
+    .kpi{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .chip{
+      padding:8px 10px; border-radius:999px;
+      background:rgba(0,0,0,.03);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-weight:700; font-size:12px;
+    }
+
+    /* Catalog cards */
+    .catalog{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .item{grid-column: span 4}
+    @media (max-width: 900px){.item{grid-column: span 6}}
+    @media (max-width: 520px){.item{grid-column: span 12}}
+    .product{
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .thumb{
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: linear-gradient(135deg, rgba(231,221,209,.85), rgba(199,178,153,.28));
+      aspect-ratio: 4 / 5;
+      display:grid;
+      place-items:center;
+      color:rgba(58,56,52,.55);
+      font-weight:800;
+      letter-spacing:.8px;
+      overflow:hidden;
+      position:relative;
+    }
+    .thumb small{
+      position:absolute; bottom:10px; left:10px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.75);
+      border:1px solid var(--line);
+      font-weight:800;
+      color:var(--text);
+      font-size:12px;
+    }
+    .pname{font-weight:850; margin:0; letter-spacing:.3px}
+    .pmeta{margin:0; color:var(--muted); font-size:13px}
+    .price{margin:0; font-weight:900}
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .btn-sm{
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:800;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.03);
+      color:var(--text);
+      display:inline-flex; align-items:center; justify-content:center;
+      flex:1;
+      min-width: 130px;
+    }
+    .btn-sm.primary{
+      background:var(--accent);
+      color:#fff;
+      border-color: rgba(0,0,0,.06);
+    }
+    .btn-sm:hover{transform: translateY(-1px)}
+    .note{
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(199,178,153,.35);
+      background: rgba(199,178,153,.10);
+      color: var(--muted);
+      font-weight:650;
+      font-size:13px;
+    }
+
+    footer{
+      margin-top:18px;
+      padding:28px 0 40px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      background: rgba(241,235,227,.55);
+    }
+    .footer-grid{
+      display:grid; gap:14px;
+      grid-template-columns: 1.3fr .7fr;
+    }
+    @media (max-width:900px){.footer-grid{grid-template-columns:1fr}}
+    .right{ text-align:right }
+    @media (max-width:900px){.right{ text-align:left } }
+
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="DIANDARA WEAR">
+        <div class="mark">D</div>
+        <div>DIANDARA WEAR</div>
+      </a>
+      <nav class="menu" aria-label="Menu">
+        <a href="#about">About</a>
+        <a href="#produk">Produk</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <a class="btn" href="https://wa.me/6282317150592" target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header id="home" class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="card hero-card">
+        <div class="tag">🤍 Modern Boutique • Toko Offline</div>
+        <h1>Simple Style,<br/>Confident You.</h1>
+        <p class="lead">
+          <b>DIANDARA WEAR</b> adalah butik fashion wanita dengan koleksi <b>baju, celana, tas,</b> dan <b>aksesoris</b>.
+          Desain modern dengan warna-warna netral, nyaman dipakai, dan mudah mix & match.
+        </p>
+
+        <div class="actions">
+          <a class="btn" href="#katalog">Lihat Katalog</a>
+          <a class="btn ghost" href="#lokasi">Lihat Lokasi</a>
+          <a class="btn ghost" href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">Instagram</a>
+        </div>
+
+        <div class="kpi">
+          <span class="chip">🧵 Material nyaman</span>
+          <span class="chip">👜 Outfit ready</span>
+          <span class="chip">👗 Daily & semi formal</span>
+        </div>
+      </div>
+
+      <aside class="card mini">
+        <div>
+          <h3>Best Categories</h3>
+          <p>Item yang paling sering dicari pelanggan.</p>
+          <div style="display:grid; gap:10px; margin-top:10px">
+            <div class="pill">Atasan: blouse • kemeja • basic tee</div>
+            <div class="pill">Dress: casual • simple elegan</div>
+            <div class="pill">Celana: kulot • kain • high waist</div>
+            <div class="pill">Tas: sling • tote • mini bag</div>
+          </div>
+        </div>
+        <div class="note">
+          Mau tanya stok/warna/size? Klik <b>Chat WhatsApp</b> ya 🤍
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>About Us</h2>
+      <p class="sub">Butik fashion wanita dengan konsep modern & minimal</p>
+    </div>
+
+    <div class="grid">
+      <div class="card box col-8">
+        <h3>Profil Singkat</h3>
+        <p class="sub">
+          DIANDARA WEAR menghadirkan koleksi fashion wanita yang simple, rapi, dan elegan untuk aktivitas harian.
+          Kamu bisa melihat dan mencoba produk langsung di butik.
+        </p>
+        <div class="kpi">
+          <span class="chip">🎯 Target: 16–35 tahun</span>
+          <span class="chip">🤍 Warna: cream & netral</span>
+          <span class="chip">🧷 Mix & match mudah</span>
+        </div>
+      </div>
+
+      <div class="card box col-4">
+        <h3>Metode Pembayaran</h3>
+        <ul>
+          <li>Tunai</li>
+          <li>Transfer</li>
+          <li>QRIS</li>
+        </ul>
+        <h3 style="margin-top:16px">Kontak Cepat</h3>
+        <ul>
+          <li>WA: 0823-1715-0592</li>
+          <li>IG: @dindara.id</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="produk">
+  <div class="container">
+    <div class="section-title">
+      <h2>Produk</h2>
+      <p class="sub">Baju • Celana • Tas • Aksesoris</p>
+    </div>
+
+    <div class="grid">
+      <div class="card box col-6">
+        <h3>Atasan Wanita</h3>
+        <ul>
+          <li>Blouse casual</li>
+          <li>Kemeja wanita</li>
+          <li>T-shirt basic</li>
+          <li>Outer: cardigan / vest / outer tipis</li>
+        </ul>
+      </div>
+
+      <div class="card box col-6">
+        <h3>Dress Wanita</h3>
+        <ul>
+          <li>Dress casual</li>
+          <li>Dress simple elegan</li>
+          <li>Dress semi formal</li>
+        </ul>
+      </div>
+
+      <div class="card box col-6">
+        <h3>Celana Wanita</h3>
+        <ul>
+          <li>Celana kain</li>
+          <li>Kulot</li>
+          <li>High waist</li>
+          <li>Celana casual</li>
+        </ul>
+      </div>
+
+      <div class="card box col-6">
+        <h3>Tas & Aksesoris</h3>
+        <ul>
+          <li>Tas selempang / tote / mini bag</li>
+          <li>Scarf</li>
+          <li>Ikat pinggang</li>
+          <li>Aksesoris pendukung outfit</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KATALOG -->
+<section id="katalog">
+  <div class="container">
+    <div class="section-title">
+      <h2>Katalog (Contoh)</h2>
+      <p class="sub">Ganti nama item & harga sesuai stok toko kamu</p>
+    </div>
+
+    <div class="catalog">
+      <!-- Item 1 -->
+      <div class="card product item">
+        <div class="thumb">PHOTO
+          <small>New</small>
+        </div>
+        <p class="pname">Cream Blouse</p>
+        <p class="pmeta">Bahan adem • Fit nyaman</p>
+        <p class="price">Rp189.000</p>
+        <div class="row">
+          <a class="btn-sm primary" target="_blank" rel="noopener"
+             href="https://wa.me/6282317150592?text=Halo%20DIANDARA%20WEAR,%20saya%20mau%20tanya%20stok%20Cream%20Blouse%20(size%20&%20warna).">
+            Tanya via WA
+          </a>
+          <a class="btn-sm" href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">
+            Lihat IG
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="card product item">
+        <div class="thumb">PHOTO
+          <small>Best</small>
+        </div>
+        <p class="pname">Minimal Dress</p>
+        <p class="pmeta">Simple elegan • Daily & acara</p>
+        <p class="price">Rp229.000</p>
+        <div class="row">
+          <a class="btn-sm primary" target="_blank" rel="noopener"
+             href="https://wa.me/6282317150592?text=Halo%20DIANDARA%20WEAR,%20saya%20mau%20tanya%20Minimal%20Dress%20(size%20&%20warna).">
+            Tanya via WA
+          </a>
+          <a class="btn-sm" href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">
+            Lihat IG
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="card product item">
+        <div class="thumb">PHOTO
+          <small>Basic</small>
+        </div>
+        <p class="pname">High Waist Pants</p>
+        <p class="pmeta">Potongan rapi • Nyaman</p>
+        <p class="price">Rp199.000</p>
+        <div class="row">
+          <a class="btn-sm primary" target="_blank" rel="noopener"
+             href="https://wa.me/6282317150592?text=Halo%20DIANDARA%20WEAR,%20saya%20mau%20tanya%20High%20Waist%20Pants%20(size%20&%20warna).">
+            Tanya via WA
+          </a>
+          <a class="btn-sm" href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">
+            Lihat IG
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="card product item">
+        <div class="thumb">PHOTO
+          <small>New</small>
+        </div>
+        <p class="pname">Sling Bag Nude</p>
+        <p class="pmeta">Ringan • Muat essentials</p>
+        <p class="price">Rp159.000</p>
+        <div class="row">
+          <a class="btn-sm primary" target="_blank" rel="noopener"
+             href="https://wa.me/6282317150592?text=Halo%20DIANDARA%20WEAR,%20saya%20mau%20tanya%20Sling%20Bag%20Nude%20(ready%20warna%20apa%20aja?).">
+            Tanya via WA
+          </a>
+          <a class="btn-sm" href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">
+            Lihat IG
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="card product item">
+        <div class="thumb">PHOTO
+          <small>Mix</small>
+        </div>
+        <p class="pname">Outer Cardigan</p>
+        <p class="pmeta">Layering mudah • Netral</p>
+        <p class="price">Rp179.000</p>
+        <div class="row">
+          <a class="btn-sm primary" target="_blank" rel="noopener"
+             href="https://wa.me/6282317150592?text=Halo%20DIANDARA%20WEAR,%20saya%20mau%20tanya%20Outer%20Cardigan%20(size%20&%20warna).">
+            Tanya via WA
+          </a>
+          <a class="btn-sm" href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">
+            Lihat IG
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="card product item">
+        <div class="thumb">PHOTO
+          <small>Acc</small>
+        </div>
+        <p class="pname">Scarf Neutral</p>
+        <p class="pmeta">Finishing outfit • Soft tone</p>
+        <p class="price">Rp59.000</p>
+        <div class="row">
+          <a class="btn-sm primary" target="_blank" rel="noopener"
+             href="https://wa.me/6282317150592?text=Halo%20DIANDARA%20WEAR,%20saya%20mau%20tanya%20Scarf%20Neutral%20(ready%20motif%20apa%20aja?).">
+            Tanya via WA
+          </a>
+          <a class="btn-sm" href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">
+            Lihat IG
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px" class="note">
+      Tips: Ganti tulisan <b>PHOTO</b> dengan foto produk asli kamu (nanti aku ajarkan caranya).
+    </div>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section id="lokasi">
+  <div class="container">
+    <div class="section-title">
+      <h2>Lokasi Toko</h2>
+      <p class="sub">Klik untuk buka Google Maps</p>
+    </div>
+
+    <div class="grid">
+      <div class="card box col-12">
+        <h3>Google Maps</h3>
+        <p class="sub">
+          <a class="btn" href="https://share.google/uYlNsRwXIbiH4s2Xz" target="_blank" rel="noopener">
+            📍 Buka Lokasi DIANDARA WEAR
+          </a>
+        </p>
+        <p class="sub" style="margin-top:10px">
+          Atau langsung chat untuk tanya arah:
+          <a href="https://wa.me/6282317150592" target="_blank" rel="noopener"><b>0823-1715-0592</b></a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="container">
+    <div class="section-title">
+      <h2>Kontak</h2>
+      <p class="sub">Hubungi DIANDARA WEAR</p>
+    </div>
+
+    <div class="grid">
+      <div class="card box col-6">
+        <h3>WhatsApp</h3>
+        <p class="sub"><b>0823-1715-0592</b></p>
+        <a class="btn" href="https://wa.me/6282317150592" target="_blank" rel="noopener">Chat Sekarang</a>
+      </div>
+
+      <div class="card box col-6">
+        <h3>Instagram</h3>
+        <p class="sub"><b>@dindara.id</b></p>
+        <a class="btn" href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">
+          Kunjungi Instagram
+        </a>
+      </div>
+
+      <div class="card box col-12">
+        <h3>Join The Movement</h3>
+        <p class="sub">
+          DIANDARA WEAR mengajak perempuan muda mendukung fashion lokal yang nyaman dan simple
+          untuk tampil percaya diri setiap hari.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <b>DIANDARA WEAR</b><br/>
+        <span>Modern boutique • Simple Style, Confident You</span>
+      </div>
+      <div class="right">
+        © <span id="year"></span> ·
+        <a href="https://wa.me/6282317150592" target="_blank" rel="noopener">WhatsApp</a> ·
+        <a href="https://www.instagram.com/dindara.id?utm_source=qr&igsh=Z2FxMml3dDAxeG1s" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
